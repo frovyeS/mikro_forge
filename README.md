@@ -1,2 +1,100 @@
-# mikro_forge
-mikro_forge.
+# Mikro Forge — MVP
+
+Mikro Forge, mini uygulamalar, widget'lar ve izinli script örnekleri üretmek için hazırlanmış React + Vite tabanlı bir başlangıç projesidir. Bu depo, verilen Mikro Forge şartnamesinin **yerel çalışan MVP/prototip kapsamını** uygular; tam platform veya üretim ortamı olarak değerlendirilmemelidir.
+
+## Özellikler
+
+- Proje ana ekranı; Mini App, Script, Widget ve Interactive türleri
+- Hazır şablonlar: boş mini-app, hesap makinesi, zamanlayıcı, not defteri, quiz, widget ve parametre kartı
+- Çok dosyalı proje yapısı; HTML, CSS, JavaScript ve temel JSON dosyaları
+- Basit kod editörü: satır numaraları, Tab girintisi, dosya seçimi ve otomatik kayıt
+- Basit Visual Builder: başlık, metin, buton ve kart blokları
+- Gerçek HTML/CSS/JS önizlemesi; `sandbox="allow-scripts"` kullanılan ayrı iframe
+- Runtime CSP: harici ağ erişimi varsayılan kapalı; ana uygulamanın DOM'una ve origin'ine doğrudan erişim yok
+- Forge API örneği: `forge.ui.showToast`, izin kontrollü `forge.storage.get/set`, `forge.log`
+- Proje bazlı izin ekranı; Forge Storage izni verilmeden API çağrısı reddedilir
+- Console, runtime durum göstergesi, durdur/yeniden çalıştır
+- Yerel kayıt, proje ayarları, sürüm snapshot/restore, favori, kopyalama ve silme
+- `.mforge.json` biçiminde proje import/export; dosya yolu, manifest, izin ve boyut doğrulaması
+- Açık/koyu tema ve responsive arayüz
+- Node.js testleri ile temel manifest/import/runtime testleri
+
+## Gereksinimler
+
+- Node.js 18 veya üzeri
+- npm
+
+## Yerel çalıştırma
+
+```bash
+npm install
+npm run dev
+```
+
+Vite terminalde yerel geliştirme adresini gösterir. Üretim derlemesi:
+
+```bash
+npm run build
+npm run preview
+```
+
+Testleri çalıştırmak için:
+
+```bash
+npm test
+```
+
+## GitHub'a yükleme
+
+1. ZIP'i aç.
+2. `mikro-forge` içindeki dosyaları yeni GitHub deposuna yükle.
+3. GitHub deposunda **Add file → Upload files** kullanabilir veya Git üzerinden push edebilirsin.
+4. Yerelde `npm install` ve `npm run dev` komutlarıyla çalıştır.
+
+## Proje yapısı
+
+```text
+mikro-forge/
+├── index.html
+├── package.json
+├── README.md
+├── src/
+│   ├── main.jsx
+│   ├── styles.css
+│   ├── core/
+│   │   └── project.js
+│   └── ui/
+│       └── App.jsx
+└── tests/
+    └── project.test.js
+```
+
+## Runtime güvenlik yaklaşımı
+
+Kullanıcı projesinin HTML/CSS/JS içeriği, ana Forge uygulamasından ayrı bir sandbox iframe içinde çalıştırılır. Iframe `allow-scripts` dışında yetki almaz; `allow-same-origin`, popup, top-navigation veya form izinleri verilmez. Runtime CSP harici script, stil ve ağ bağlantılarını kapatır. Parent mesajları iframe `contentWindow` kaynağına ve proje ID'sine göre doğrular. API köprüsü yalnızca tanımlı metotları kabul eder; Forge Storage isteği için proje izni gerekir ve proje başına 50 KB saklama kotası uygulanır.
+
+Bu tasarım **tam güvenlik denetimi yerine geçmez**. Gerçek ürün yayınından önce ayrı origin üzerinde sandbox, CSP, browser uyumluluğu, mesaj şemaları, kaynak/CPU limitleri, API proxy, depolama izolasyonu ve saldırı testleri uzman incelemesinden geçirilmelidir.
+
+## Bilinen MVP sınırları
+
+- Veriler varsayılan olarak yalnızca tarayıcının `localStorage` alanında saklanır; hesap, backend, bulut eşitleme ve iş birliği yoktur.
+- Kod editörü tam teşekküllü Monaco/CodeMirror değildir; syntax highlighting, autocomplete, lint ve çoklu sekme bulunmaz.
+- Visual Builder sınırlı bir blok listesi sunar; genel amaçlı sürükle-bırak canvas değildir.
+- Scriptler yalnızca kendi Forge önizleme sandbox'larında çalışır. Rastgele web sitelerine erişim ve tarayıcı eklentisi desteği yoktur.
+- Ağ izni listede görünür ancak runtime CSP nedeniyle MVP'de ağ istekleri kapalıdır.
+- Paylaşım bağlantısı, public marketplace, backend publish, gelişmiş rollback/diff ve mikro servis entegrasyonları uygulanmamıştır.
+- Erişilebilirlik, performans, mobil cihaz ve güvenlik kontrolleri için kapsamlı manuel QA henüz yapılmamıştır.
+
+## Forge API örneği
+
+```js
+// Manifest'te "forge-storage" izni açık olmalıdır.
+await forge.storage.set('theme', { mode: 'dark' });
+const theme = await forge.storage.get('theme');
+forge.ui.showToast('Merhaba Forge');
+forge.log('Runtime mesajı');
+```
+
+## Lisans
+
+Başlangıç deposu olarak paylaşılmıştır. Yayınlamadan önce kendi ürün lisansını ve üçüncü taraf bağımlılık koşullarını belirle.
