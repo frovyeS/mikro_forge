@@ -1,0 +1,19 @@
+MIKRO FORGE — GITHUB PAGES YAMASI
+
+1) Bu ZIP'in içindeki dosya ve klasörleri GitHub deponun ANA DİZİNİNE yükle.
+   package.json, index.html, vite.config.js, src/ ve .github/ ana dizinde olmalı.
+   ZIP'i depoya ZIP olarak yükleme; önce bilgisayarında çıkart.
+
+2) GitHub deposu > Settings > Pages bölümüne gir.
+3) Build and deployment > Source alanında "GitHub Actions" seç.
+4) Deponun varsayılan dalına bir commit gönder.
+5) Actions sekmesinde "Deploy Mikro Forge to GitHub Pages" iş akışını aç.
+   Tüm adımlar yeşil tik olduğunda site yayına alınmıştır.
+6) Yayın adresini Settings > Pages bölümünden aç.
+
+ÖNEMLİ:
+- src/main.jsx dosyasını GitHub Pages'in doğrudan sunacağı dosya olarak seçme.
+- Uygulama Vite tarafından derlenir. Actions, dist/ klasörünü Pages'e yayınlar.
+- Her güncellemede ilgili dosyaları yine depo ana dizinine yükleyip Commit changes yap.
+- Site `base: './'` ile göreli yollar kullanır; depo adının değişmesi sorun çıkarmaz.
+- GitHub Pages ayarındaki Source mutlaka GitHub Actions olmalıdır.

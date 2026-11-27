@@ -44,12 +44,24 @@ Testleri çalıştırmak için:
 npm test
 ```
 
-## GitHub'a yükleme
+## GitHub Pages ile web sitesi olarak yayınlama (terminal gerekmez)
 
-1. ZIP'i aç.
-2. `mikro-forge` içindeki dosyaları yeni GitHub deposuna yükle.
-3. GitHub deposunda **Add file → Upload files** kullanabilir veya Git üzerinden push edebilirsin.
-4. Yerelde `npm install` ve `npm run dev` komutlarıyla çalıştır.
+Bu proje React + Vite kullanır. `src/main.jsx` dosyasını GitHub Pages üzerinde doğrudan açmak doğru değildir; tarayıcı JSX kaynak dosyasını derleyemez. `.github/workflows/deploy.yml` dosyası GitHub Actions üzerinde projeyi otomatik derler ve `dist/` klasörünü Pages'e gönderir.
+
+1. Bu klasörün **içindeki tüm dosyaları** GitHub deposunun ana dizinine yükle. `package.json`, `index.html`, `src/` ve `.github/` doğrudan depo ana dizininde bulunmalı; `mikro-forge/mikro-forge/` şeklinde çift klasör oluşmamalı.
+2. GitHub deposunda **Settings → Pages** bölümünü aç.
+3. **Build and deployment → Source** alanında **GitHub Actions** seç.
+4. Deponun varsayılan dalına (GitHub'da `Default` olarak işaretlenen dal) bir commit gönder.
+5. **Actions** sekmesinde **Deploy Mikro Forge to GitHub Pages** iş akışının tamamlanmasını bekle. Yeşil tik aldıktan sonra Pages adresi aynı Settings → Pages bölümünde görünür.
+
+Her yeni commit sonrasında site otomatik güncellenir. `vite.config.js` içindeki `base: './'` ayarı, sitenin depo alt adresinde (`kullanici.github.io/depo/`) da doğru dosyaları yüklemesini sağlar. Kaynak `index.html` veya `src/main.jsx` dosyalarını doğrudan Pages klasörü olarak seçme; yayımlanan içerik Actions tarafından oluşturulan `dist/` çıktısıdır.
+
+### Yayınlama hata verirse
+
+- **Settings → Pages → Source** değerinin `GitHub Actions` olduğuna bak.
+- Depo **Actions** ayarlarında iş akışlarının devre dışı olmadığını kontrol et.
+- Actions içindeki başarısız çalışmayı aç; hata `npm install`, test veya build adımındaysa logda ilgili adım görünür.
+- Depo ana dizininde `package.json` ve `.github/workflows/deploy.yml` bulunmalı.
 
 ## Proje yapısı
 
