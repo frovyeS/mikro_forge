@@ -2,13 +2,33 @@
 <html lang="tr">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#10131d" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b0b0d" />
+    <meta name="color-scheme" content="light dark" />
     <meta name="description" content="Mikro Forge — güvenli mini uygulama ve interaktif içerik geliştirme ortamı." />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Mikro Forge" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
     <title>Mikro Forge</title>
+    <script>
+      /* İlk boyamadan önce temayı uygula (yanıp sönmeyi önler). */
+      (function () {
+        try {
+          var pref = localStorage.getItem('mikro-forge.theme.v1') || 'system';
+          var dark = pref === 'dark' || (pref !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', dark ? '#0b0b0d' : '#f5f5f7');
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>Mikro Forge'u kullanmak için JavaScript gerekir.</noscript>
     <script type="module" src="./src/main.jsx"></script>
   </body>
 </html>

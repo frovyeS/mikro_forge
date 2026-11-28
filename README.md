@@ -2,13 +2,22 @@
 
 Mikro Forge, mini uygulamalar, widget'lar ve izinli script örnekleri üretmek için hazırlanmış React + Vite tabanlı bir başlangıç projesidir. Bu depo, verilen Mikro Forge şartnamesinin **yerel çalışan MVP/prototip kapsamını** uygular; tam platform veya üretim ortamı olarak değerlendirilmemelidir.
 
+## Tasarım
+
+- Apple tarzı sade arayüz: sistem yazı tipi, tek vurgu rengi, ince çizgiler, yarı saydam çubuklar
+- Tüm ikonlar ve çizimler SVG'dir (`src/ui/icons.jsx`); emoji veya metin glifi kullanılmaz
+- Açık / koyu / sistem teması; seçilen tema proje önizlemesine de otomatik yansır
+- Masaüstü: üç sütunlu editör (dosyalar · kod · önizleme). Tablet: Kod/Önizleme sekmeleri. Mobil: alt sekme çubuğu ve alt sayfa (sheet) pencereleri
+- Dokunmatik cihazlarda 44 px hedefler, iOS güvenli alan desteği, `prefers-reduced-motion` desteği
+- Ana ekrana eklenebilir (PWA manifest + uygulama ikonları)
+
 ## Özellikler
 
 - Proje ana ekranı; Mini App, Script, Widget ve Interactive türleri
 - Hazır şablonlar: boş mini-app, hesap makinesi, zamanlayıcı, not defteri, quiz, widget ve parametre kartı
 - Çok dosyalı proje yapısı; HTML, CSS, JavaScript ve temel JSON dosyaları
-- Basit kod editörü: satır numaraları, Tab girintisi, dosya seçimi ve otomatik kayıt
-- Basit Visual Builder: başlık, metin, buton ve kart blokları
+- Kod editörü: sözdizimi renklendirme (HTML/CSS/JS/JSON), satır numaraları, Tab/Shift+Tab girinti, akıllı Enter girintisi, geri al/yinele, dosya ekleme ve silme, otomatik kayıt
+- Visual Builder: başlık, metin, buton ve kart blokları; ekleme, sıralama, düzenleme, silme
 - Gerçek HTML/CSS/JS önizlemesi; `sandbox="allow-scripts"` kullanılan ayrı iframe
 - Runtime CSP: harici ağ erişimi varsayılan kapalı; ana uygulamanın DOM'una ve origin'ine doğrudan erişim yok
 - Forge API örneği: `forge.ui.showToast`, izin kontrollü `forge.storage.get/set`, `forge.log`
@@ -16,7 +25,8 @@ Mikro Forge, mini uygulamalar, widget'lar ve izinli script örnekleri üretmek i
 - Console, runtime durum göstergesi, durdur/yeniden çalıştır
 - Yerel kayıt, proje ayarları, sürüm snapshot/restore, favori, kopyalama ve silme
 - `.mforge.json` biçiminde proje import/export; dosya yolu, manifest, izin ve boyut doğrulaması
-- Açık/koyu tema ve responsive arayüz
+- Açık/koyu/sistem teması, ayarlar penceresi (editör yazı boyutu, depolama kullanımı, kısayollar) ve responsive arayüz
+- Klavye kısayolları: Ctrl/Cmd+K yeni proje, `/` arama, Ctrl/Cmd+Enter çalıştır, Ctrl/Cmd+S kaydet
 - Node.js testleri ile temel manifest/import/runtime testleri
 
 ## Gereksinimler
@@ -46,7 +56,7 @@ npm test
 
 ## GitHub Pages ile web sitesi olarak yayınlama (terminal gerekmez)
 
-Bu proje React + Vite kullanır. `src/main.jsx` dosyasını GitHub Pages üzerinde doğrudan açmak doğru değildir; tarayıcı JSX kaynak dosyasını derleyemez. `.github/workflows/deploy.yml` dosyası GitHub Actions üzerinde projeyi otomatik derler ve `dist/` klasörünü Pages'e gönderir.
+Bu proje React + Vite kullanır. `src/main.jsx` dosyasını GitHub Pages üzerinde doğrudan açmak doğru değildir; tarayıcı JSX kaynak dosyasını derleyemez. `.github/workflows/main.yml` dosyası GitHub Actions üzerinde projeyi otomatik derler ve `dist/` klasörünü Pages'e gönderir.
 
 1. Bu klasörün **içindeki tüm dosyaları** GitHub deposunun ana dizinine yükle. `package.json`, `index.html`, `src/` ve `.github/` doğrudan depo ana dizininde bulunmalı; `mikro-forge/mikro-forge/` şeklinde çift klasör oluşmamalı.
 2. GitHub deposunda **Settings → Pages** bölümünü aç.
@@ -61,7 +71,7 @@ Her yeni commit sonrasında site otomatik güncellenir. `vite.config.js` içinde
 - **Settings → Pages → Source** değerinin `GitHub Actions` olduğuna bak.
 - Depo **Actions** ayarlarında iş akışlarının devre dışı olmadığını kontrol et.
 - Actions içindeki başarısız çalışmayı aç; hata `npm install`, test veya build adımındaysa logda ilgili adım görünür.
-- Depo ana dizininde `package.json` ve `.github/workflows/deploy.yml` bulunmalı.
+- Depo ana dizininde `package.json` ve `.github/workflows/main.yml` bulunmalı.
 
 ## Proje yapısı
 
@@ -76,7 +86,11 @@ mikro-forge/
 │   ├── core/
 │   │   └── project.js
 │   └── ui/
-│       └── App.jsx
+│       ├── App.jsx          # ekranlar ve uygulama durumu
+│       ├── components.jsx   # modal, kart, kod editörü vb.
+│       ├── icons.jsx        # SVG ikon seti, marka ve çizimler
+│       └── highlight.js     # sözdizimi renklendirici
+├── public/                  # favicon, PWA manifest, uygulama ikonları
 └── tests/
     └── project.test.js
 ```
@@ -90,7 +104,7 @@ Bu tasarım **tam güvenlik denetimi yerine geçmez**. Gerçek ürün yayınınd
 ## Bilinen MVP sınırları
 
 - Veriler varsayılan olarak yalnızca tarayıcının `localStorage` alanında saklanır; hesap, backend, bulut eşitleme ve iş birliği yoktur.
-- Kod editörü tam teşekküllü Monaco/CodeMirror değildir; syntax highlighting, autocomplete, lint ve çoklu sekme bulunmaz.
+- Kod editörü tam teşekküllü Monaco/CodeMirror değildir; autocomplete, lint ve bul/değiştir bulunmaz. Renklendirme hafif bir ayrıştırıcıyla yapılır (90 KB üzeri dosyalarda kapalıdır).
 - Visual Builder sınırlı bir blok listesi sunar; genel amaçlı sürükle-bırak canvas değildir.
 - Scriptler yalnızca kendi Forge önizleme sandbox'larında çalışır. Rastgele web sitelerine erişim ve tarayıcı eklentisi desteği yoktur.
 - Ağ izni listede görünür ancak runtime CSP nedeniyle MVP'de ağ istekleri kapalıdır.

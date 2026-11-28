@@ -36,7 +36,7 @@ test('runtime inlines linked local script and stylesheet files', () => {
   project.files['helper.js'] = 'window.helperLoaded = true;';
   const html = makeRuntimeDocument(project.files, project.id);
   assert.match(html, /window\.helperLoaded = true/);
-  assert.match(html, /font-family:Inter/);
+  assert.match(html, /font-family:/);
   assert.doesNotMatch(html, /src="helper\.js"/);
   assert.ok(html.indexOf('window.forge') < html.indexOf('window.helperLoaded'));
 });
@@ -45,4 +45,30 @@ test('manifest entry point must exist', () => {
   const project = createProject('blank');
   project.manifest.entry = 'missing.html';
   assert.ok(validateProject(project).some((message) => message.includes('entry point dosyası')));
+});
+
+test('templates use svg icon keys and contain no emoji or glyph icons', async () => {
+  const { TEMPLATES, PROJECT_TYPES, projectIconKey } = await import('../src/core/project.js');
+  const emoji = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{25A0}-\u{25FF}\u{FF0B}]/u;
+  for (const template of TEMPLATES) {
+    assert.match(template.icon, /^[a-z-]+$/, `${template.id} ikon anahtarı geçersiz`);
+    for (const content of Object.values(template.files)) assert.doesNotMatch(content, emoji, `${template.id} emoji içeriyor`);
+  }
+  for (const type of PROJECT_TYPES) assert.match(type.icon, /^[a-z-]+$/);
+  // Eski sürümlerde saklanan glif ikonlar türün ikonuna döner.
+  assert.equal(projectIconKey({ icon: '▣', type: 'widget' }), 'widget');
+});
+
+test('runtime document carries the host theme and listens for theme updates', () => {
+  const project = createProject('blank');
+  const light = makeRuntimeDocument(project.files, project.id, { theme: 'light' });
+  assert.match(light, /setTheme\("light"\)/);
+  assert.match(light, /data\.kind === 'theme'/);
+  assert.match(makeRuntimeDocument(project.files, project.id), /setTheme\("dark"\)/);
+});
+
+test('imported projects with an unknown status fall back to draft', () => {
+  const project = createProject('blank');
+  project.manifest.status = 'weird';
+  assert.equal(sanitizeImportedProject(project).manifest.status, 'draft');
 });

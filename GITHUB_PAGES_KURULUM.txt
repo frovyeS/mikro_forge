@@ -1,19 +1,29 @@
-MIKRO FORGE — GITHUB PAGES YAMASI
+MIKRO FORGE — GITHUB PAGES KURULUMU (terminal gerekmez)
 
-1) Bu ZIP'in içindeki dosya ve klasörleri GitHub deponun ANA DİZİNİNE yükle.
-   package.json, index.html, vite.config.js, src/ ve .github/ ana dizinde olmalı.
-   ZIP'i depoya ZIP olarak yükleme; önce bilgisayarında çıkart.
+1) Bu ZIP'i bilgisayarında çıkart. İçindeki dosya ve klasörleri (package.json, index.html,
+   vite.config.js, src, public, tests, docs ve .github) GitHub deposunun ANA DİZİNİNE yükle.
+   ZIP'i depoya ZIP olarak yükleme.
+
+   ÖNEMLİ — .github klasörü gizlidir:
+   - Mac: Finder'da Cmd + Shift + . (nokta) tuşlarına basarak gizli dosyaları göster.
+   - Windows: Görünüm > Göster > Gizli öğeler.
+   Bu klasör (.github/workflows/main.yml) yüklenmezse site yayınlanmaz.
+
+   Eski dosyaların üzerine yazmak için GitHub'da "Add file > Upload files" ile aynı adlı
+   dosyaları yükle ve "Commit changes" de. Eski sürümde olup bu sürümde olmayan dosya yok;
+   silmen gereken bir şey bulunmuyor.
 
 2) GitHub deposu > Settings > Pages bölümüne gir.
 3) Build and deployment > Source alanında "GitHub Actions" seç.
-4) Deponun varsayılan dalına bir commit gönder.
+4) Deponun varsayılan dalına bir commit gönder (yükleme zaten bunu yapar).
 5) Actions sekmesinde "Deploy Mikro Forge to GitHub Pages" iş akışını aç.
    Tüm adımlar yeşil tik olduğunda site yayına alınmıştır.
 6) Yayın adresini Settings > Pages bölümünden aç.
 
-ÖNEMLİ:
+NOTLAR:
 - src/main.jsx dosyasını GitHub Pages'in doğrudan sunacağı dosya olarak seçme.
 - Uygulama Vite tarafından derlenir. Actions, dist/ klasörünü Pages'e yayınlar.
-- Her güncellemede ilgili dosyaları yine depo ana dizinine yükleyip Commit changes yap.
-- Site `base: './'` ile göreli yollar kullanır; depo adının değişmesi sorun çıkarmaz.
-- GitHub Pages ayarındaki Source mutlaka GitHub Actions olmalıdır.
+- Site `base: './'` ile göreli yollar kullanır; depo adı değişse de sorun çıkmaz.
+- Source mutlaka GitHub Actions olmalıdır.
+- Telefonda siteyi açıp "Ana Ekrana Ekle" dersen uygulama gibi çalışır.
+- Önceki sürümde oluşturduğun projeler tarayıcıda saklandığı için aynı adreste kaybolmaz.
